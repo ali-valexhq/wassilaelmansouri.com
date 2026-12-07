@@ -5,7 +5,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import LANGS, PHONE, EMAIL, LINKEDIN, INSTAGRAM
 
 OUT = sys.argv[1]
-ACC = "#1E4FC2"
+ACC = "#0F6CBD"
+PLUM = "#A4237F"
+HERO_BG = "background: #F4F6FD; background-image: radial-gradient(ellipse 60% 70% at 88% 20%, rgba(232,180,215,0.55), transparent 70%), radial-gradient(ellipse 55% 65% at 70% 95%, rgba(150,190,245,0.55), transparent 70%), radial-gradient(ellipse 45% 55% at 0% 0%, rgba(205,222,255,0.6), transparent 70%)"
 E = html.escape
 
 SVG = dict(
@@ -27,7 +29,7 @@ def icons(keys, L, theme):
     if theme == "dark":
         st = "border: 1px solid rgba(255,255,255,0.35); color: #FFFFFF; background: transparent"
     else:
-        st = "border: 1px solid #D1D5DB; color: #111827; background: #FFFFFF"
+        st = "border: 1px solid #C9D8EE; color: " + ACC + "; background: #FFFFFF"
     out = []
     for k in keys:
         tgt = ' target="_blank" rel="noopener noreferrer"'
@@ -45,8 +47,8 @@ def page(L):
         body_font = "'IBM Plex Sans Arabic', Inter, system-ui, sans-serif"; head_font = "'IBM Plex Sans Arabic', sans-serif"
         eyebrow_extra = ""; h1_ls = "0"
     else:
-        fonts = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">'
-        body_font = "Inter, system-ui, sans-serif"; head_font = "'Space Grotesk', sans-serif"
+        fonts = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">'
+        body_font = "'Segoe UI Variable Text', 'Segoe UI', Inter, system-ui, sans-serif"; head_font = "'Segoe UI Variable Display', 'Segoe UI', Inter, sans-serif"
         eyebrow_extra = "letter-spacing: 0.08em; text-transform: uppercase;"; h1_ls = "-0.02em"
     ids = ["bio", "expertises", "parcours", "formation", "contact"]
     nav = "".join(f'<a href="#{i}" style="color: #374151; text-decoration: none">{E(t)}</a>' for i, t in zip(ids, L["nav"]))
@@ -54,15 +56,15 @@ def page(L):
     for o in LANGS:
         cur = o is L
         sw.append(f'<a href="{o["path"]}" hreflang="{o["lang"]}" lang="{o["lang"]}"' + (' aria-current="page"' if cur else '') +
-                  f' style="display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; {"background: #E6ECFA; color: " + ACC if cur else "color: #4B5563"}">{o["code"]}</a>')
+                  f' style="display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; {"background: #EBF3FC; color: " + ACC if cur else "color: #4B5563"}">{o["code"]}</a>')
     switch = f'<nav aria-label="{E(L["switch"])}" style="display: flex; gap: 4px">' + "".join(sw) + "</nav>"
     alts = '\n'.join(f'<link rel="alternate" hreflang="{o["lang"]}" href="https://wassilaelmansouri.com{o["path"]}">' for o in LANGS)
     stats = "".join(f'<div><p style="margin: 0; font-family: {head_font}; font-size: 36px; font-weight: 700">{E(v)}</p><p style="margin: 4px 0 0; font-size: 15px; color: #4B5563">{E(l)}</p></div>' for v, l in L["stats"])
     bio = "".join(f'<p style="margin: 0">{E(p)}</p>' for p in L["bio"])
-    cards = "".join(f'<div style="background: #F5F6F8; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 600">{E(t)}</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #374151">{E(d)}</p></div>' for t, d in L["exp"])
-    jobs = "".join(f'<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 24px 0; border-top: 1px solid #D1D5DB{"; border-bottom: 1px solid #D1D5DB" if k == len(L["jobs"]) - 1 else ""}"><p style="flex: 1 1 200px; margin: 0; font-size: 15px; font-weight: 600; color: {ACC}">{E(d)}</p><div style="flex: 999 1 520px; min-width: 0"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 600">{E(t)}</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #374151">{E(x)}</p></div></div>' for k, (d, t, x) in enumerate(L["jobs"]))
+    cards = "".join(f'<div style="background: #F7F5FB; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 21px; font-weight: 600">{E(t)}</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #374151">{E(d)}</p></div>' for t, d in L["exp"])
+    jobs = "".join(f'<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 24px 0; border-top: 1px solid #D1D5DB{"; border-bottom: 1px solid #D1D5DB" if k == len(L["jobs"]) - 1 else ""}"><p style="flex: 1 1 200px; margin: 0; font-size: 15px; font-weight: 600; color: {PLUM}">{E(d)}</p><div style="flex: 999 1 520px; min-width: 0"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 600">{E(t)}</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #374151">{E(x)}</p></div></div>' for k, (d, t, x) in enumerate(L["jobs"]))
     edu = "".join(f'<div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 600">{E(t)}</h3><p style="margin: 0; font-size: 16px; color: #4B5563">{E(s)}</p></div>' for t, s in L["edu"])
-    road = "".join(f'<div style="border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: {ACC}">{E(a)}</p><p style="margin: 0; font-size: 15px; line-height: 1.55" dir="ltr">{E(b)}</p></div>' for a, b in L["road"])
+    road = "".join(f'<div style="border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: {PLUM}">{E(a)}</p><p style="margin: 0; font-size: 15px; line-height: 1.55" dir="ltr">{E(b)}</p></div>' for a, b in L["road"])
     perso = "".join(f'<p style="margin: 0">{E(p)}</p>' for p in L["perso"])
     slides = "\n".join(f'<img class="slide" src="/images/{f}" alt="{E(a)}" loading="lazy" style="flex: 0 0 calc((100% - 32px) / 3); min-width: 0; aspect-ratio: 3 / 4; object-fit: cover; object-position: {p}; border-radius: 16px; display: block">' for f, a, p in zip(IMGS, L["alts"], POS))
     dots = "".join(f'<button type="button" class="car-dot" data-k="{k}" aria-label="{E(L["go"])} {k+1}" style="width: 28px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><span style="display: block; width: 8px; height: 8px; border-radius: 999px; background: #C7CCD6; transition: all 300ms ease"></span></button>' for k in range(6))
@@ -92,7 +94,7 @@ html{{scroll-behavior:smooth}} body{{margin:0;background:#F5F6F8}} img{{max-widt
 a{{color:{ACC}}} a:hover{{color:#163B91}}
 h1,h2,h3{{font-family:{head_font}}}
 @media (max-width: 640px){{.navlinks{{display:none !important}} .slide{{flex-basis:100% !important}} .pad{{padding-left:20px !important;padding-right:20px !important}}}}
-.ic{{transition:transform 150ms ease, background 150ms ease}} .ic:hover{{transform:translateY(-2px)}}
+.ic{{transition:transform 150ms ease, background 150ms ease, color 150ms ease}} .ic:hover{{transform:translateY(-2px); background:{ACC} !important; color:#FFFFFF !important; border-color:{ACC} !important}}
 </style>
 </head>
 <body>
@@ -108,10 +110,10 @@ h1,h2,h3{{font-family:{head_font}}}
 </div>
 </header>
 
-<section id="accueil" style="background: #FFFFFF">
+<section id="accueil" style="{HERO_BG}">
 <div style="max-width: 1120px; margin: 0 auto; padding: 80px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; {eyebrow_extra} color: {ACC}">{E(L["eyebrow"])}</p>
+<p style="margin: 0; font-size: 14px; font-weight: 600; {eyebrow_extra} color: {PLUM}">{E(L["eyebrow"])}</p>
 <h1 style="margin: 0; font-size: clamp(34px, 6vw, 56px); line-height: 1.1; font-weight: 700; letter-spacing: {h1_ls}">{E(L["h1"])}</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #374151; max-width: 620px">{E(L["lead"])}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
@@ -121,7 +123,7 @@ h1,h2,h3{{font-family:{head_font}}}
 <p style="margin: 0; font-size: 15px; color: #4B5563">{E(L["langs"])}</p>
 </div>
 <div style="flex: 1 1 300px; display: flex; justify-content: center">
-<div style="width: 360px; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: #E6ECFA; overflow: hidden"><img src="/images/wassila-portrait.webp" alt="{E(L["portrait_alt"])}" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 0%; display: block"></div>
+<div style="width: 360px; max-width: 100%; aspect-ratio: 4 / 5; border-radius: 24px; background: linear-gradient(160deg, #DCE8FB 0%, #F6E1EF 100%); overflow: hidden; box-shadow: 0 0 0 6px rgba(255,255,255,0.7), 0 24px 48px -20px rgba(15,108,189,0.35)"><img src="/images/wassila-portrait.webp" alt="{E(L["portrait_alt"])}" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 0%; display: block"></div>
 </div>
 </div>
 </section>
@@ -183,7 +185,7 @@ h1,h2,h3{{font-family:{head_font}}}
 </div>
 </section>
 
-<footer id="contact" style="background: #0F172A; color: #F9FAFB">
+<footer id="contact" style="background: #0B2A4A; background-image: radial-gradient(ellipse 50% 80% at 100% 0%, rgba(164,35,127,0.35), transparent 70%); color: #F9FAFB">
 <div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 560px">
 <h2 style="margin: 0; font-size: 36px; font-weight: 700; color: #FFFFFF">{E(L["contact_h"])}</h2>
